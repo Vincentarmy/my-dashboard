@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12TIN1 Personal Hub — TSA Edition</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            midnight: {
+              950: '#070b14',
+              900: '#0d1424',
+              800: '#131d33',
+              border: '#1e2d4a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 80% 88%, rgba(129, 140, 248, 0.06) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    .cyber-card {
+      background-color: #0d1424;
+      border: 1px solid #1e2d4a;
+      box-shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cyber-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .tsa-banner {
+      background: linear-gradient(135deg, rgba(13, 20, 36, 0.98) 0%, rgba(22, 26, 46, 0.96) 55%, rgba(35, 25, 16, 0.92) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow: 0 0 32px -10px rgba(245, 158, 11, 0.22);
+    }
+
+    .digit-box {
+      background: linear-gradient(180deg, #090f1d 0%, #0d1629 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .tt-cell {
+      transition: all 0.18s ease;
+    }
+    .tt-cell:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+    }
+
+    .nav-active {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.14);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- ==================== 1. TOP HEADER BAR ==================== -->
+    <header class="cyber-card rounded-2xl p-3.5 sm:p-4">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- Left: Brand + Class Info Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2.5 mr-1">
+            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400 shadow-[0_0_14px_rgba(56,189,248,0.2)]">
+              <i data-lucide="terminal" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 class="text-sm font-extrabold tracking-tight text-white leading-none">12TIN1 HUB</h1>
+              <span class="text-[11px] text-amber-400 font-semibold">TSA Edition</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-[#080d19] border border-[#1e2d4a] rounded-xl px-2.5 py-1.5 text-xs">
+            <span class="text-slate-400">Năm học:</span>
+            <span class="text-sky-400 font-bold">2026 - 2027</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-[#080d19] border border-[#1e2d4a] rounded-xl px-2.5 py-1.5 text-xs">
+            <span class="text-slate-400">Lớp:</span>
+            <span class="text-white font-bold">12TIN1</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-1.5 bg-[#080d19] border border-[#1e2d4a] rounded-xl px-2.5 py-1.5 text-xs">
+            <span class="text-slate-400">Áp dụng:</span>
+            <span class="text-indigo-300 font-semibold">05/10/2026</span>
+          </div>
+
+          <!-- Interactive Late Counter -->
+          <div class="flex items-center gap-2 bg-[#080d19] border border-[#1e2d4a] rounded-xl px-2.5 py-1.5 text-xs">
+            <span class="text-amber-300 font-medium">Đi Học Muộn :</span>
+            <span id="late-count-display" class="font-mono font-bold text-white min-w-[1.1rem] text-center">0</span>
+            <div class="flex items-center gap-1">
+              <button onclick="updateLateCount(-1)" class="w-5 h-5 rounded-md bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-slate-300 hover:text-sky-300 flex items-center justify-center transition" title="Giảm 1">
+                <i data-lucide="minus" class="w-3 h-3"></i>
+              </button>
+              <button onclick="updateLateCount(1)" class="w-5 h-5 rounded-md bg-slate-800 hover:bg-amber-500/20 border border-slate-700 text-slate-300 hover:text-amber-300 flex items-center justify-center transition" title="Tăng 1">
+                <i data-lucide="plus" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Clock + Export/Import JSON -->
+        <div class="flex flex-wrap items-center justify-between xl:justify-end gap-3 border-t xl:border-t-0 border-slate-800/80 pt-2.5 xl:pt-0">
+          <div class="text-left xl:text-right">
+            <div id="live-clock" class="font-mono text-lg sm:text-xl font-extrabold tracking-wider text-sky-400 tabular-nums leading-tight">00:00:00</div>
+            <div id="live-date" class="text-[11px] text-slate-400">Đang tải...</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="exportJSONFile()" class="px-2.5 py-2 rounded-xl bg-[#080d19] border border-[#1e2d4a] hover:border-sky-400 text-slate-200 hover:text-sky-300 transition flex items-center gap-1.5 text-xs font-medium" title="Tải file sao lưu JSON">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Sao lưu JSON</span>
+            </button>
+            <button onclick="openImportModal()" class="px-2.5 py-2 rounded-xl bg-[#080d19] border border-[#1e2d4a] hover:border-emerald-400 text-slate-200 hover:text-emerald-300 transition flex items-center gap-1.5 text-xs font-medium" title="Khôi phục từ JSON">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Khôi phục JSON</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pt-3 mt-3 border-t border-slate-800/70 pb-0.5">
+        <button onclick="switchMainTab('overview')" data-maintab="overview" class="main-nav-btn nav-active flex items-center gap-2 px-3.5 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i> Tổng quan (Dashboard)
+        </button>
+        <button onclick="switchMainTab('timetable')" data-maintab="timetable" class="main-nav-btn text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center gap-2 px-3.5 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i> Thời khóa biểu 12TIN1
+        </button>
+        <button onclick="switchMainTab('tsa')" data-maintab="tsa" class="main-nav-btn text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center gap-2 px-3.5 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i> Trung tâm Ôn thi TSA
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== 2. BANNER ĐẾM NGƯỢC 18 NGÀY THI TSA ==================== -->
+    <section class="tsa-banner rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <!-- Left Info -->
+        <div class="space-y-2 max-w-xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> Giai đoạn nước rút 18 ngày
+            </span>
+            <span class="text-xs text-slate-300 bg-slate-900/70 border border-slate-700/80 px-2.5 py-1 rounded-full">
+              Mục tiêu: <strong id="tsa-target-badge" class="text-amber-400 font-mono">75/100</strong> điểm
+            </span>
+            <button onclick="openTsaSettingsModal()" class="p-1.5 rounded-lg bg-slate-900/80 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400/50 text-slate-300 hover:text-amber-300 transition flex items-center gap-1 text-xs" title="Đổi ngày thi & Mục tiêu điểm">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Đổi ngày thi</span>
+            </button>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
+            ĐẾM NGƯỢC KỲ THI ĐÁNH GIÁ TƯ DUY (TSA)
+          </h2>
+          <p id="tsa-motivation" class="text-xs sm:text-sm text-amber-200/90 leading-relaxed">
+            Đang tính toán lộ trình nước rút...
+          </p>
+        </div>
+
+        <!-- Right Digital Countdown -->
+        <div class="flex flex-col items-start lg:items-end gap-2.5">
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 w-full sm:w-auto">
+            <div class="digit-box rounded-xl px-3 sm:px-4 py-2.5 text-center min-w-[68px] sm:min-w-[78px]">
+              <div id="cd-days" class="font-mono text-2xl sm:text-3xl font-extrabold text-amber-400 tabular-nums leading-none">18</div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-1 font-semibold">Ngày</div>
+            </div>
+            <div class="digit-box rounded-xl px-3 sm:px-4 py-2.5 text-center min-w-[68px] sm:min-w-[78px]">
+              <div id="cd-hours" class="font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums leading-none">00</div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-1 font-semibold">Giờ</div>
+            </div>
+            <div class="digit-box rounded-xl px-3 sm:px-4 py-2.5 text-center min-w-[68px] sm:min-w-[78px]">
+              <div id="cd-mins" class="font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums leading-none">00</div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-1 font-semibold">Phút</div>
+            </div>
+            <div class="digit-box rounded-xl px-3 sm:px-4 py-2.5 text-center min-w-[68px] sm:min-w-[78px]">
+              <div id="cd-secs" class="font-mono text-2xl sm:text-3xl font-extrabold text-sky-400 tabular-nums leading-none">00</div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-1 font-semibold">Giây</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-amber-400"></i>
+            Ngày thi: <span id="tsa-exam-date-label" class="text-slate-200 font-mono font-semibold">15/01/2027 07:30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18-Day Sprint Progress Bar -->
+      <div class="mt-4 pt-3 border-t border-amber-500/20">
+        <div class="flex items-center justify-between text-[11px] mb-1.5">
+          <span class="text-slate-300 font-medium">Tiến độ chặng nước rút 18 ngày</span>
+          <span id="tsa-sprint-pct" class="font-mono font-bold text-amber-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-900/90 rounded-full overflow-hidden border border-amber-500/20">
+          <div id="tsa-sprint-bar" class="h-full bg-gradient-to-r from-amber-500 via-orange-400 to-sky-400 rounded-full transition-all duration-500" style="width: 5%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: TỔNG QUAN (DASHBOARD) ==================== -->
+    <section id="view-overview" class="main-view space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Overview Card 1: Lịch học hôm nay -->
+        <div class="cyber-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-sky-400"></i>
+                Hôm nay 12TIN1 học gì?
+              </h3>
+              <span id="overview-today-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">Thứ 2</span>
+            </div>
+            <div id="overview-today-schedule" class="space-y-3 text-sm"></div>
+          </div>
+          <button onclick="switchMainTab('timetable')" class="mt-4 w-full py-2 rounded-xl bg-slate-800/70 hover:bg-sky-500/15 border border-slate-700/80 hover:border-sky-400/50 text-xs font-semibold text-sky-300 transition">
+            Mở toàn bộ Thời khóa biểu 12TIN1 →
+          </button>
+        </div>
+
+        <!-- Overview Card 2: Thời tiết thời gian thực -->
+        <div class="cyber-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="cloud-sun" class="w-4 h-4 text-sky-400"></i>
+                Thời tiết
+              </h3>
+              <div class="flex items-center gap-1.5">
+                <select id="weather-city-select" onchange="onCitySelectChange(this.value)"
+                  class="bg-[#080d19] border border-[#1e2d4a] text-xs text-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:border-sky-400">
+                  <option value="13.9833,108.0000,Gia Lai (Pleiku / Mang Yang)">Gia Lai</option>
+                  <option value="21.0285,105.8542,Hà Nội">Hà Nội</option>
+                  <option value="10.8231,106.6297,TP. Hồ Chí Minh">TP. HCM</option>
+                  <option value="16.0544,108.2022,Đà Nẵng">Đà Nẵng</option>
+                  <option value="custom">Tìm tỉnh/thành...</option>
+                </select>
+                <button onclick="fetchWeather()" class="p-1.5 rounded-lg bg-[#080d19] border border-[#1e2d4a] hover:border-sky-400 text-slate-400 hover:text-sky-400 transition" title="Cập nhật">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="custom-city-box" class="hidden mb-3 flex gap-1.5">
+              <input id="custom-city-input" type="text" placeholder="Nhập tên tỉnh/thành (VD: Đà Lạt)..."
+                class="flex-1 bg-[#080d19] border border-[#1e2d4a] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400" />
+              <button onclick="searchCustomCity()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-300 text-xs font-semibold hover:bg-sky-500/30 transition">Tìm</button>
+            </div>
+
+            <div class="flex items-center justify-between my-3">
+              <div>
+                <div id="weather-temp" class="font-mono text-4xl font-extrabold text-white">--°C</div>
+                <div id="weather-desc" class="text-sm text-sky-300 font-medium mt-0.5">Đang tải...</div>
+                <div id="weather-location-label" class="text-xs text-slate-400 mt-0.5">Gia Lai</div>
+              </div>
+              <div id="weather-icon-wrap" class="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400">
+                <i data-lucide="sun" class="w-9 h-9"></i>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center my-3">
+              <div class="bg-[#080d19] border border-slate-800 rounded-xl p-2">
+                <div class="text-[11px] text-slate-400">Cảm giác</div>
+                <div id="weather-feels" class="font-mono text-xs font-bold text-white mt-0.5">--°C</div>
+              </div>
+              <div class="bg-[#080d19] border border-slate-800 rounded-xl p-2">
+                <div class="text-[11px] text-slate-400">Độ ẩm</div>
+                <div id="weather-humidity" class="font-mono text-xs font-bold text-white mt-0.5">--%</div>
+              </div>
+              <div class="bg-[#080d19] border border-slate-800 rounded-xl p-2">
+                <div class="text-[11px] text-slate-400">Gió</div>
+                <div id="weather-wind" class="font-mono text-xs font-bold text-white mt-0.5">-- km/h</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-start gap-2">
+            <i data-lucide="umbrella" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+            <p id="weather-tip" class="text-xs text-slate-200 leading-relaxed">Đang tải gợi ý trang phục...</p>
+          </div>
+        </div>
+
+        <!-- Overview Card 3: Tóm tắt Tiến độ Ôn TSA -->
+        <div class="cyber-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="target" class="w-4 h-4 text-amber-400"></i>
+                Tiến độ Ôn TSA
+              </h3>
+              <span id="ov-tsa-pct" class="font-mono text-sm font-extrabold text-amber-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60 mb-3">
+              <div id="ov-tsa-bar" class="h-full bg-gradient-to-r from-amber-500 to-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-[#080d19] border border-slate-800 rounded-xl p-2">
+                <div class="text-[10px] text-blue-400 font-semibold">Toán</div>
+                <div id="ov-tsa-math" class="font-mono text-xs font-bold text-white mt-0.5">0%</div>
+              </div>
+              <div class="bg-[#080d19] border border-slate-800 rounded-xl p-2">
+                <div class="text-[10px] text-amber-400 font-semibold">Đọc hiểu</div>
+                <div id="ov-tsa-read" class="font-mono text-xs font-bold text-white mt-0.5">0%</div>
+              </div>
+              <div class="bg-[#080d19] border border-slate-800 rounded-xl p-2">
+                <div class="text-[10px] text-indigo-400 font-semibold">Khoa học</div>
+                <div id="ov-tsa-sci" class="font-mono text-xs font-bold text-white mt-0.5">0%</div>
+              </div>
+            </div>
+            <div class="mt-3 p-3 rounded-xl bg-[#080d19] border border-[#1e2d4a] flex items-center justify-between">
+              <span class="text-xs text-slate-400">Điểm thi thử cao nhất:</span>
+              <span id="ov-best-score" class="font-mono text-sm font-extrabold text-emerald-400">--/100</span>
+            </div>
+          </div>
+          <button onclick="switchMainTab('tsa')" class="w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-bold text-amber-300 transition">
+            Vào Trung tâm Ôn thi TSA →
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Bài cần học & Nhắc nhở + Kiến thức thú vị -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Bài cần học & Nhắc nhở bản thân (7 cols) -->
+        <div class="lg:col-span-7 cyber-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-sky-400"></i>
+              Bài cần học & Nhắc nhở bản thân
+            </h3>
+            <div class="flex items-center gap-1 bg-[#080d19] p-1 rounded-xl border border-[#1e2d4a]">
+              <button onclick="setTaskFilter('Tất cả')" data-tfilter="Tất cả" class="task-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300">Tất cả</button>
+              <button onclick="setTaskFilter('Ôn TSA')" data-tfilter="Ôn TSA" class="task-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white">Ôn TSA</button>
+              <button onclick="setTaskFilter('Học trên lớp')" data-tfilter="Học trên lớp" class="task-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white">Trên lớp</button>
+              <button onclick="setTaskFilter('Cá nhân')" data-tfilter="Cá nhân" class="task-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white">Cá nhân</button>
+            </div>
+          </div>
+
+          <form onsubmit="addPersonalTask(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-[#080d19] p-2.5 rounded-xl border border-[#1e2d4a]">
+            <input id="task-input" type="text" required placeholder="Thêm việc cần làm (VD: Làm 20 câu Tư duy Toán TSA)..."
+              class="sm:col-span-6 bg-[#0d1424] border border-slate-700/80 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+            <select id="task-category" class="sm:col-span-3 bg-[#0d1424] border border-slate-700/80 rounded-lg px-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
+              <option value="Ôn TSA">Ôn TSA</option>
+              <option value="Học trên lớp">Học trên lớp</option>
+              <option value="Cá nhân">Cá nhân</option>
+            </select>
+            <select id="task-priority" class="sm:col-span-2 bg-[#0d1424] border border-slate-700/80 rounded-lg px-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
+              <option value="Cao">Gấp</option>
+              <option value="Thường" selected>Thường</option>
+            </select>
+            <button type="submit" class="sm:col-span-1 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center transition" title="Thêm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <div id="personal-tasks-list" class="space-y-2 max-h-[300px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Kiến thức thú vị nên xem qua (5 cols) -->
+        <div class="lg:col-span-5 cyber-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+                Kiến thức thú vị
+              </h3>
+              <div class="flex items-center gap-1.5">
+                <button onclick="nextFact()" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-semibold flex items-center gap-1 transition">
+                  <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Kiến thức khác
+                </button>
+                <button onclick="toggleNoteForm()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition" title="Tự thêm ghi chú kiến thức">
+                  + Ghi chú
+                </button>
+              </div>
+            </div>
+
+            <!-- Rotating Fact Box -->
+            <div class="p-4 rounded-xl bg-[#080d19] border border-[#1e2d4a] space-y-2">
+              <span id="fact-cat" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">Tin học</span>
+              <h4 id="fact-title" class="text-sm font-bold text-white"></h4>
+              <p id="fact-body" class="text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Collapsible Add Custom Knowledge Note -->
+            <form id="custom-note-form" onsubmit="addCustomKnowledge(event)" class="hidden space-y-2 p-3 rounded-xl bg-[#080d19] border border-sky-500/40">
+              <input id="kn-title" type="text" required placeholder="Tiêu đề kiến thức / công thức hay..."
+                class="w-full bg-[#0d1424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400" />
+              <textarea id="kn-body" rows="2" required placeholder="Nội dung ngắn gọn..."
+                class="w-full bg-[#0d1424] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400"></textarea>
+              <div class="flex justify-end gap-1.5">
+                <button type="button" onclick="toggleNoteForm()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Hủy</button>
+                <button type="submit" class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">Lưu</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Saved Personal Notes Preview -->
+          <div class="pt-3 border-t border-slate-800/80 space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400">Ghi chú kiến thức tự lưu:</div>
+            <div id="custom-knowledge-list" class="space-y-1.5 max-h-[120px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: THỜI KHÓA BIỂU 12TIN1 ==================== -->
+    <section id="view-timetable" class="main-view hidden space-y-4">
+      <div class="cyber-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+              <i data-lucide="calendar-days" class="w-5 h-5 text-sky-400"></i>
+              THỜI KHÓA BIỂU LỚP 12TIN1 — NĂM HỌC 2026-2027
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">Áp dụng từ ngày 05/10/2026 • Bấm vào bất kỳ ô nào để sửa môn, thêm ghi chú hoặc thêm lịch tự học TSA.</p>
+          </div>
+          <button onclick="openResetTkbModal()" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-400/50 text-slate-300 hover:text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition self-start sm:self-auto">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Khôi phục TKB gốc 12TIN1
+          </button>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 text-[11px]">
+          <span class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/40 text-sky-300 font-medium">Tin học / Tin 1</span>
+          <span class="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-400/40 text-blue-300 font-medium">Toán</span>
+          <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-400/40 text-indigo-300 font-medium">Lí - Hóa - Sinh</span>
+          <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-300 font-medium">Văn - Sử - Ngoại ngữ</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-700/40 border border-slate-600/50 text-slate-300 font-medium">TD / QP-AN / TNHN / GDĐP</span>
+        </div>
+
+        <!-- Timetable Table -->
+        <div class="overflow-x-auto pb-2">
+          <table class="w-full min-w-[780px] border-separate border-spacing-1.5 text-sm">
+            <thead>
+              <tr id="tt-head-row">
+                <!-- Rendered by JS -->
+              </tr>
+            </thead>
+            <tbody id="tt-body">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TRUNG TÂM ÔN THI TSA ==================== -->
+    <section id="view-tsa" class="main-view hidden space-y-5">
+
+      <!-- Row 1: (A) Checklist Chuyên đề + (B) Đồng hồ Bấm giờ TSA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- (A) Checklist Chuyên đề trọng tâm TSA (7 cols) -->
+        <div class="lg:col-span-7 cyber-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="check-square" class="w-4 h-4 text-sky-400"></i>
+                Checklist Chuyên đề Trọng tâm TSA
+              </h3>
+              <p id="tsa-total-progress-text" class="text-xs text-slate-400 mt-0.5">0/0 chuyên đề đã hoàn thành</p>
+            </div>
+            <span id="tsa-total-pct-badge" class="font-mono text-sm font-extrabold text-amber-400 bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-lg">0%</span>
+          </div>
+
+          <!-- Section Tabs -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="switchTsaCheckTab('math')" data-tsatab="math" class="tsa-check-tab p-2.5 rounded-xl border border-sky-400/50 bg-sky-500/15 text-left transition">
+              <div class="text-xs font-bold text-sky-300">Tư duy Toán học</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">60 phút • 40 câu</div>
+              <div class="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div id="bar-math" class="h-full bg-sky-400 transition-all" style="width: 0%"></div>
+              </div>
+            </button>
+            <button onclick="switchTsaCheckTab('reading')" data-tsatab="reading" class="tsa-check-tab p-2.5 rounded-xl border border-[#1e2d4a] bg-[#080d19] text-left transition hover:border-amber-400/40">
+              <div class="text-xs font-bold text-amber-300">Tư duy Đọc hiểu</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">30 phút • 20 câu</div>
+              <div class="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div id="bar-reading" class="h-full bg-amber-400 transition-all" style="width: 0%"></div>
+              </div>
+            </button>
+            <button onclick="switchTsaCheckTab('science')" data-tsatab="science" class="tsa-check-tab p-2.5 rounded-xl border border-[#1e2d4a] bg-[#080d19] text-left transition hover:border-indigo-400/40">
+              <div class="text-xs font-bold text-indigo-300">Khoa học / GQVĐ</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">60 phút • 40 câu</div>
+              <div class="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div id="bar-science" class="h-full bg-indigo-400 transition-all" style="width: 0%"></div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Add new checklist item -->
+          <form onsubmit="addTsaTopic(event)" class="flex gap-2">
+            <input id="tsa-topic-input" type="text" required placeholder="Thêm chuyên đề cần ôn vào phần này..."
+              class="flex-1 bg-[#080d19] border border-[#1e2d4a] rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">+ Thêm</button>
+          </form>
+
+          <!-- Checklist Items -->
+          <div id="tsa-checklist-container" class="space-y-2 max-h-[280px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- (B) Đồng hồ Bấm giờ Luyện đề chuẩn TSA & Pomodoro (5 cols) -->
+        <div class="lg:col-span-5 cyber-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2 mb-3">
+              <i data-lucide="timer" class="w-4 h-4 text-amber-400"></i>
+              Bấm giờ Luyện đề chuẩn TSA
+            </h3>
+            <!-- Quick Mode Buttons -->
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <button onclick="setTimerPreset(60, 'Toán TSA (60p)')" class="timer-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500/20 border border-sky-400/50 text-sky-300 transition">Toán TSA (60p)</button>
+              <button onclick="setTimerPreset(30, 'Đọc hiểu (30p)')" class="timer-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#080d19] border border-[#1e2d4a] text-slate-300 hover:border-amber-400/50 transition">Đọc hiểu (30p)</button>
+              <button onclick="setTimerPreset(60, 'Khoa học (60p)')" class="timer-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#080d19] border border-[#1e2d4a] text-slate-300 hover:border-indigo-400/50 transition">Khoa học (60p)</button>
+              <button onclick="setTimerPreset(150, 'Full TSA (150p)')" class="timer-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#080d19] border border-[#1e2d4a] text-slate-300 hover:border-rose-400/50 transition">Full TSA (150p)</button>
+              <button onclick="setTimerPreset(25, 'Pomodoro (25p)')" class="timer-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#080d19] border border-[#1e2d4a] text-slate-300 hover:border-emerald-400/50 transition">Pomodoro (25p)</button>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="py-7 px-4 rounded-2xl bg-[#080d19] border border-[#1e2d4a] text-center">
+              <div id="tsa-timer-mode" class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">Toán TSA (60p)</div>
+              <div id="tsa-timer-display" class="font-mono text-5xl font-extrabold tracking-widest text-white tabular-nums">60:00</div>
+              <div id="tsa-timer-status" class="text-[11px] text-slate-400 mt-2">Sẵn sàng bấm giờ (có âm thanh beep khi hết giờ)</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="tsa-timer-toggle-btn" onclick="toggleTsaTimer()" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="play" class="w-4 h-4"></i> Bắt đầu
+            </button>
+            <button onclick="resetTsaTimer()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold transition">
+              Đặt lại
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: (C) Nhật ký & Biểu đồ Điểm Luyện đề + (D) Mini TSA Drill & Chiến thuật -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- (C) Mock Test Tracker (6 cols) -->
+        <div class="lg:col-span-6 cyber-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-400"></i>
+              Nhật ký & Biểu đồ Điểm Luyện đề TSA
+            </h3>
+            <span class="text-xs text-slate-400">Mục tiêu: <strong id="mock-target-label" class="text-amber-400 font-mono">75</strong>/100</span>
+          </div>
+
+          <form onsubmit="addMockTest(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 bg-[#080d19] p-3 rounded-xl border border-[#1e2d4a]">
+            <input id="mock-name" type="text" required placeholder="Tên đề (VD: Đề thi thử số 3)"
+              class="col-span-2 sm:col-span-4 bg-[#0d1424] border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+            <input id="mock-math" type="number" min="0" max="40" step="0.5" required placeholder="Toán /40"
+              class="sm:col-span-2 bg-[#0d1424] border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:outline-none focus:border-sky-400" />
+            <input id="mock-read" type="number" min="0" max="20" step="0.5" required placeholder="Đọc /20"
+              class="sm:col-span-2 bg-[#0d1424] border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <input id="mock-sci" type="number" min="0" max="40" step="0.5" required placeholder="KH /40"
+              class="sm:col-span-2 bg-[#0d1424] border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <button type="submit" class="col-span-2 sm:col-span-2 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Lưu</button>
+          </form>
+
+          <div id="mock-tests-list" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- (D) Mini TSA Drill & Chiến thuật phòng thi (6 cols) -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Mini TSA Drill -->
+          <div class="cyber-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="brain-circuit" class="w-4 h-4 text-sky-400"></i>
+                Luyện nhanh 1 câu TSA mỗi ngày
+              </h3>
+              <span id="drill-tag" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 font-semibold">Tư duy Toán</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#080d19] border border-[#1e2d4a]">
+              <p id="drill-question" class="text-xs sm:text-sm text-white font-medium leading-relaxed"></p>
+            </div>
+
+            <div id="drill-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+            <div id="drill-explanation" class="hidden p-3 rounded-xl text-xs leading-relaxed border"></div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span id="drill-counter" class="text-[11px] text-slate-400 font-mono">Câu 1/9</span>
+              <button onclick="nextDrillQuestion()" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 text-xs font-bold flex items-center gap-1.5 transition">
+                Câu tiếp theo <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chiến thuật phòng thi TSA -->
+          <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+            <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              Chiến thuật phòng thi TSA (150 phút)
+            </h3>
+            <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+              <li class="flex items-start gap-2"><span class="text-sky-400 font-bold">•</span><span><strong class="text-white">Quy tắc 1.5 phút/câu:</strong> Câu nào nghĩ quá 90 giây chưa ra hướng -> bấm <em>Đánh dấu cờ (Flag)</em> và chuyển ngay.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">•</span><span><strong class="text-white">Không bỏ trống bất kỳ câu nào:</strong> TSA không trừ điểm câu sai; 2 phút cuối luôn kiểm tra lại toàn bộ bảng câu hỏi.</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-400 font-bold">•</span><span><strong class="text-white">Lợi thế 12TIN1:</strong> Ưu tiên ăn trọn điểm các câu tư duy thuật toán, sơ đồ khối, bảng biểu dữ liệu và logic mệnh đề.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODAL 1: TSA SETTINGS ==================== -->
+  <div id="tsa-settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="cyber-card rounded-2xl w-full max-w-md p-5 space-y-4 border-amber-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Cài đặt Đếm ngược & Mục tiêu TSA</h3>
+        <button onclick="closeTsaSettingsModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ngày & Giờ thi TSA</label>
+          <input id="input-tsa-datetime" type="datetime-local"
+            class="w-full bg-[#080d19] border border-[#1e2d4a] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Mục tiêu điểm TSA (trên 100)</label>
+          <input id="input-tsa-target" type="number" min="30" max="100"
+            class="w-full bg-[#080d19] border border-[#1e2d4a] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeTsaSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Hủy</button>
+        <button onclick="saveTsaSettings()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: EDIT TIMETABLE CELL ==================== -->
+  <div id="edit-cell-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="cyber-card rounded-2xl w-full max-w-md p-5 space-y-4 border-sky-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Chỉnh sửa ô Thời khóa biểu</h3>
+        <button onclick="closeEditCellModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="edit-cell-subtitle" class="text-xs text-sky-400 font-semibold"></div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Tên môn học / Lịch tự học (để trống nếu nghỉ)</label>
+          <input id="edit-cell-subject" type="text" placeholder="VD: Tin 1, Toán, Tự học TSA..."
+            class="w-full bg-[#080d19] border border-[#1e2d4a] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ghi chú (phòng học, kiểm tra 15p...)</label>
+          <input id="edit-cell-note" type="text" placeholder="VD: Phòng máy 1, Mang máy tính..."
+            class="w-full bg-[#080d19] border border-[#1e2d4a] rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="clearTimetableCell()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">Xóa ô này</button>
+        <div class="flex gap-2">
+          <button onclick="closeEditCellModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Hủy</button>
+          <button onclick="saveTimetableCell()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CONFIRM RESET TIMETABLE ==================== -->
+  <div id="reset-tkb-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="cyber-card rounded-2xl w-full max-w-sm p-5 space-y-4 border-rose-500/40">
+      <h3 class="text-base font-bold text-white">Khôi phục Thời khóa biểu gốc?</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">Toàn bộ các chỉnh sửa và ghi chú trong bảng Thời khóa biểu sẽ được đặt lại theo đúng ảnh chuẩn lớp 12TIN1 (05/10/2026).</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetTkbModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Hủy</button>
+        <button onclick="confirmResetTimetable()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold transition">Khôi phục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: IMPORT JSON ==================== -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="cyber-card rounded-2xl w-full max-w-lg p-5 space-y-4 border-emerald-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Khôi phục dữ liệu từ JSON</h3>
+        <button onclick="closeImportModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <label class="w-full py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-dashed border-emerald-400/50 text-emerald-300 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+        <i data-lucide="file-up" class="w-4 h-4"></i> Chọn file .JSON từ máy tính / điện thoại
+        <input type="file" accept=".json" onchange="importJSONFile(event)" class="hidden" />
+      </label>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Hoặc dán trực tiếp nội dung JSON vào đây:</label>
+        <textarea id="json-paste-area" rows="4" placeholder='{"profile": ...}'
+          class="w-full bg-[#080d19] border border-[#1e2d4a] rounded-xl p-2.5 text-xs font-mono text-sky-200 focus:outline-none focus:border-emerald-400"></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Đóng</button>
+        <button onclick="restoreFromPastedJSON()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">Khôi phục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    const STORAGE_KEY = 'hub_12tin1_tsa_v1';
+    const DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+
+    // Exact 12TIN1 Timetable from user's image (Applied 05/10/2026)
+    function getDefaultTimetable() {
+      return {
+        S: [
+          // Tiết 1
+          [
+            { subject: 'TNHN', note: '' },
+            { subject: 'Tin 1', note: '' },
+            { subject: 'Ngữ văn', note: '' },
+            { subject: 'Sinh học', note: '' },
+            { subject: 'Vật lí', note: '' },
+            { subject: '', note: '' }
+          ],
+          // Tiết 2
+          [
+            { subject: 'Lịch Sử', note: '' },
+            { subject: 'Ngoại ngữ', note: '' },
+            { subject: 'Ngữ văn', note: '' },
+            { subject: 'Toán', note: '' },
+            { subject: 'Hóa học', note: '' },
+            { subject: '', note: '' }
+          ],
+          // Tiết 3
+          [
+            { subject: 'Tin học', note: '' },
+            { subject: 'Hóa học', note: '' },
+            { subject: 'Vật lí', note: '' },
+            { subject: 'Toán', note: '' },
+            { subject: 'Tin 1', note: '' },
+            { subject: '', note: '' }
+          ],
+          // Tiết 4
+          [
+            { subject: 'Tin học', note: '' },
+            { subject: 'Ngoại ngữ', note: '' },
+            { subject: 'GDĐP', note: '' },
+            { subject: 'Sinh học', note: '' },
+            { subject: 'Vật lí', note: '' },
+            { subject: '', note: '' }
+          ],
+          // Tiết 5
+          [
+            { subject: 'Ngữ văn', note: '' },
+            { subject: 'Toán', note: '' },
+            { subject: 'Toán', note: '' },
+            { subject: '', note: '' },
+            { subject: 'TNHN', note: '' },
+            { subject: '', note: '' }
+          ]
+        ],
+        C: [
+          // Tiết 1
+          [
+            { subject: '', note: '' },
+            { subject: 'Ngoại ngữ', note: '' },
+            { subject: 'Thể dục', note: '' },
+            { subject: '', note: '' },
+            { subject: '', note: '' },
+            { subject: '', note: '' }
+          ],
+          // Tiết 2
+          [
+            { subject: '', note: '' },
+            { subject: 'GD QP-AN', note: '' },
+            { subject: 'Thể dục', note: '' },
+            { subject: '', note: '' },
+            { subject: '', note: '' },
+            { subject: '', note: '' }
+          ],
+          // Tiết 3, 4, 5 (empty)
+          Array.from({ length: 6 }, () => ({ subject: '', note: '' })),
+          Array.from({ length: 6 }, () => ({ subject: '', note: '' })),
+          Array.from({ length: 6 }, () => ({ subject: '', note: '' }))
+        ]
+      };
+    }
+
+    const DEFAULT_STATE = {
+      profile: {
+        lateCount: 0,
+        weatherCity: '13.9833,108.0000,Gia Lai (Pleiku / Mang Yang)'
+      },
+      tsaConfig: {
+        examDateTime: '2027-01-15T07:30',
+        targetScore: 75
+      },
+      timetable: getDefaultTimetable(),
+      tsaChecklist: {
+        math: [
+          { id: 'm1', text: 'Tổ hợp, Xác suất & Quy tắc đếm thực tế', done: true },
+          { id: 'm2', text: 'Số học, Chia hết, Đồng dư & Tìm quy luật dãy số', done: true },
+          { id: 'm3', text: 'Hàm số, Đạo hàm & Biện luận tham số', done: false },
+          { id: 'm4', text: 'Hình học không gian, Thể tích & Tọa độ Oxyz', done: false },
+          { id: 'm5', text: 'Logic mệnh đề, Suy luận đúng/sai & Bài toán tối ưu', done: false }
+        ],
+        reading: [
+          { id: 'r1', text: 'Kỹ thuật Skimming & Scanning văn bản khoa học - xã hội', done: true },
+          { id: 'r2', text: 'Xác định luận điểm chính, thái độ tác giả & mục đích văn bản', done: false },
+          { id: 'r3', text: 'Suy luận logic từ ngữ cảnh & câu hỏi điền từ/kéo thả', done: false },
+          { id: 'r4', text: 'Luyện tốc độ đọc 2 văn bản dài trong 25 phút (dư 5 phút soát)', done: false }
+        ],
+        science: [
+          { id: 's1', text: 'Đọc hiểu bảng số liệu, đồ thị thực nghiệm & xu hướng biến thiên', done: true },
+          { id: 's2', text: 'Phân tích thí nghiệm: biến độc lập, biến phụ thuộc & đối chứng', done: false },
+          { id: 's3', text: 'Ứng dụng thực tế Vật lí (Điện, Nhiệt, Quang, Cơ học)', done: false },
+          { id: 's4', text: 'Ứng dụng Hóa học & Sinh học (Phản ứng, Di truyền, Sinh thái)', done: false },
+          { id: 's5', text: 'Tư duy thuật toán, sơ đồ khối & xử lý dữ liệu (lợi thế lớp 12TIN1)', done: true }
+        ]
+      },
+      mockTests: [
+        { id: 1, name: 'Đề thi thử TSA số 1', math: 27, read: 13, sci: 26, date: '2026-12-22' },
+        { id: 2, name: 'Đề thi thử TSA số 2', math: 30, read: 14, sci: 28, date: '2026-12-26' }
+      ],
+      personalTasks: [
+        { id: 101, text: 'Luyện 1 đề Tư duy Toán TSA (bấm giờ 60 phút)', category: 'Ôn TSA', priority: 'Cao', done: false },
+        { id: 102, text: 'Ôn lại bài Tin 1 trước tiết 1 Thứ 3', category: 'Học trên lớp', priority: 'Thường', done: false },
+        { id: 103, text: 'Ngủ trước 23:00 để giữ đầu óc tỉnh táo nước rút', category: 'Cá nhân', priority: 'Thường', done: false }
+      ],
+      customKnowledge: [
+        { id: 201, title: 'Mẹo đọc biểu đồ Khoa học TSA', body: 'Luôn đọc tên trục hoành (X), trục tung (Y) và đơn vị đo trước khi đọc đoạn văn mô tả thí nghiệm.' }
+      ]
+    };
+
+    // Mini TSA Drill Question Bank (9 concise questions)
+    const TSA_DRILLS = [
+      {
+        tag: 'Tư duy Toán',
+        q: 'Tìm chữ số tận cùng của tổng S = 2^2027 + 3^2027.',
+        options: ['A. 1', 'B. 5', 'C. 7', 'D. 9'],
+        answer: 1,
+        explain: 'Chu kỳ tận cùng của 2^n là (2,4,8,6): 2027 chia 4 dư 3 => 2^2027 tận cùng là 8. Chu kỳ của 3^n là (3,9,7,1): 2027 chia 4 dư 3 => 3^2027 tận cùng là 7. Tổng 8 + 7 = 15 => tận cùng là 5.'
+      },
+      {
+        tag: 'Thuật toán 12TIN1',
+        q: 'Một thuật toán tìm kiếm nhị phân (Binary Search) trên mảng đã sắp xếp gồm 1024 phần tử cần tối đa bao nhiêu bước so sánh?',
+        options: ['A. 10 bước', 'B. 11 bước', 'C. 32 bước', 'D. 512 bước'],
+        answer: 1,
+        explain: 'Số bước tối đa của Binary Search là ⌊log₂(n)⌋ + 1. Với n = 1024 = 2¹⁰, ta cần tối đa 10 + 1 = 11 bước.'
+      },
+      {
+        tag: 'Tư duy Logic',
+        q: 'Mệnh đề: "Nếu trời mưa thì đường ướt." Mệnh đề nào sau đây tương đương logic (luôn cùng giá trị chân lý) với mệnh đề trên?',
+        options: ['A. Nếu đường ướt thì trời mưa', 'B. Nếu trời không mưa thì đường không ướt', 'C. Nếu đường không ướt thì trời không mưa', 'D. Trời mưa và đường không ướt'],
+        answer: 2,
+        explain: 'Mệnh đề P => Q tương đương logic với mệnh đề phản đảo ¬Q => ¬P ("Nếu đường không ướt thì trời không mưa").'
+      },
+      {
+        tag: 'Khoa học / Thí nghiệm',
+        q: 'Trong thí nghiệm đo tốc độ quang hợp của rong đuôi chó khi thay đổi khoảng cách đèn chiếu sáng, đại lượng nào là BIẾN ĐỘC LẬP?',
+        options: ['A. Số bọt khí O₂ thoát ra mỗi phút', 'B. Khoảng cách từ đèn đến ống nghiệm', 'C. Nhiệt độ nước trong cốc', 'D. Loại rong đuôi chó sử dụng'],
+        answer: 1,
+        explain: 'Biến độc lập là yếu tố người làm thí nghiệm chủ động thay đổi (khoảng cách đèn). Số bọt khí là biến phụ thuộc.'
+      },
+      {
+        tag: 'Tư duy Toán',
+        q: 'Cho dãy số quy luật: 2, 6, 12, 20, 30, ... Số hạng tiếp theo của dãy là:',
+        options: ['A. 38', 'B. 40', 'C. 42', 'D. 44'],
+        answer: 2,
+        explain: 'Quy luật: u_n = n(n + 1). Các số hạng là 1×2, 2×3, 3×4, 4×5, 5×6 => tiếp theo là 6×7 = 42.'
+      },
+      {
+        tag: 'Tư duy Đọc hiểu',
+        q: 'Khi gặp câu hỏi "Tác giả trích dẫn số liệu năm 2024 ở đoạn 3 nhằm mục đích gì?", chiến thuật làm bài nhanh nhất là:',
+        options: ['A. Đọc lại toàn bộ bài từ đầu', 'B. Chỉ đọc câu chứa số liệu và 1-2 câu liền trước/sau nó', 'C. Chọn đáp án dài nhất', 'D. Dựa vào kiến thức ngoài bài'],
+        answer: 1,
+        explain: 'Mục đích của dẫn chứng luôn nằm ngay ở câu luận điểm liền trước hoặc câu bình luận liền sau số liệu đó.'
+      },
+      {
+        tag: 'Thuật toán 12TIN1',
+        q: 'Giá trị của biến s sau đoạn mã giả: s = 0; for i = 1 to 5: if (i % 2 != 0) s = s + i * 2; là bao nhiêu?',
+        options: ['A. 12', 'B. 18', 'C. 20', 'D. 30'],
+        answer: 1,
+        explain: 'Các giá trị i lẻ từ 1 đến 5 là 1, 3, 5. Do đó s = 1×2 + 3×2 + 5×2 = 2 + 6 + 10 = 18.'
+      },
+      {
+        tag: 'Tư duy Toán',
+        q: 'Một lớp có 40 học sinh, trong đó 25 bạn thích Toán, 20 bạn thích Tin, và 5 bạn không thích môn nào. Có bao nhiêu bạn thích cả hai môn?',
+        options: ['A. 5 bạn', 'B. 10 bạn', 'C. 15 bạn', 'D. 20 bạn'],
+        answer: 1,
+        explain: 'Số bạn thích ít nhất 1 môn là 40 - 5 = 35. Theo nguyên lý bù trừ: 25 + 20 - 35 = 10 bạn thích cả hai môn.'
+      },
+      {
+        tag: 'Khoa học / Vật lí',
+        q: 'Khi tăng chiều dài dây dẫn kim loại lên gấp đôi và giữ nguyên tiết diện, nhiệt độ thì điện trở R của dây sẽ:',
+        options: ['A. Giảm một nửa', 'B. Không đổi', 'C. Tăng gấp đôi', 'D. Tăng gấp bốn'],
+        answer: 2,
+        explain: 'Theo công thức R = ρ·(l/S), điện trở tỉ lệ thuận với chiều dài l nên l tăng gấp đôi thì R tăng gấp đôi.'
+      }
+    ];
+
+    // Interesting Knowledge Facts
+    const FACTS_DB = [
+      { cat: 'Phương pháp học', title: 'Active Recall mạnh gấp 3 lần đọc lại', body: 'Thay vì đọc đi đọc lại vở ghi, hãy gấp sách lại và tự kiểm tra bản thân bằng câu hỏi ngắn. Chính nỗ lực "lục tìm" kiến thức giúp não bộ củng cố trí nhớ dài hạn.' },
+      { cat: 'Phương pháp học', title: 'Kỹ thuật Feynman: Giảng lại để hiểu sâu', body: 'Nếu bạn có thể giải thích một bài Toán hay thuật toán bằng ngôn từ đơn giản mà không nhìn tài liệu, bạn đã thực sự làm chủ kiến thức đó.' },
+      { cat: 'Tin học', title: 'Độ phức tạp O(log n) kỳ diệu thế nào?', body: 'Với 4 tỷ phần tử, tìm kiếm tuần tự mất tối đa 4 tỷ bước, nhưng Tìm kiếm nhị phân O(log n) chỉ mất tối đa 32 bước!' },
+      { cat: 'Khoa học não bộ', title: 'Spaced Repetition đánh bại đường cong lãng quên', body: 'Ôn lại kiến thức theo chu kỳ 1 ngày – 3 ngày – 7 ngày giúp bạn nhớ lâu hơn nhiều so với việc nhồi nhét 5 tiếng liên tục trong 1 đêm.' },
+      { cat: 'Toán học', title: 'Nghịch lý ngày sinh nhật', body: 'Chỉ cần một lớp có 23 học sinh, xác suất để có ít nhất 2 bạn trùng ngày sinh nhật đã vượt quá 50%. Với lớp 40 người, xác suất lên tới gần 90%.' },
+      { cat: 'Vật lí', title: 'Hiệu ứng giãn nở nhiệt ở Tháp Eiffel', body: 'Vào mùa hè nắng nóng ở Paris, Tháp Eiffel có thể cao thêm khoảng 15 cm so với mùa đông do khung sắt giãn nở vì nhiệt.' }
+    ];
+
+    // App Runtime State
+    let appState = loadState();
+    let activeTsaCheckTab = 'math';
+    let activeTaskFilter = 'Tất cả';
+    let currentFactIdx = 0;
+    let currentDrillIdx = 0;
+    let drillAnswered = false;
+    let editingCell = null; // { session: 'S'|'C', periodIdx, dayIdx }
+
+    // TSA Timer State
+    let timerTotalSecs = 60 * 60;
+    let timerLeftSecs = 60 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // ==================== STORAGE ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+            tsaConfig: { ...DEFAULT_STATE.tsaConfig, ...(parsed.tsaConfig || {}) },
+            tsaChecklist: { ...DEFAULT_STATE.tsaChecklist, ...(parsed.tsaChecklist || {}) }
+          };
+        }
+      } catch (e) {
+        console.error('Lỗi đọc localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Không thể lưu dữ liệu vào trình duyệt', 'error');
+      }
+    }
+
+    // ==================== TOAST ====================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        info: 'border-sky-400/50 text-sky-200',
+        success: 'border-emerald-400/50 text-emerald-200',
+        error: 'border-rose-400/50 text-rose-200'
+      };
+      el.className = `pointer-events-auto bg-[#0d1424] border px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchMainTab(tab) {
+      document.querySelectorAll('.main-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-nav-btn').forEach(btn => {
+        if (btn.dataset.maintab === tab) {
+          btn.classList.add('nav-active');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('nav-active');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // ==================== HEADER & CLOCK ====================
+    function updateLateCount(delta) {
+      appState.profile.lateCount = Math.max(0, (appState.profile.lateCount || 0) + delta);
+      document.getElementById('late-count-display').textContent = appState.profile.lateCount;
+      saveState();
+    }
+
+    function updateClockAndCountdown() {
+      const now = new Date();
+      // Live Clock
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('vi-VN', { hour12: false });
+      const dayNames = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      document.getElementById('live-date').textContent =
+        `${dayNames[now.getDay()]}, ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+
+      // TSA Countdown
+      const target = new Date(appState.tsaConfig.examDateTime || '2027-01-15T07:30');
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+      // 18-day Sprint Progress
+      const sprintPct = Math.min(100, Math.max(0, Math.round(((18 - Math.min(18, days)) / 18) * 100)));
+      document.getElementById('tsa-sprint-pct').textContent = `${sprintPct}%`;
+      document.getElementById('tsa-sprint-bar').style.width = `${Math.max(4, sprintPct)}%`;
+
+      // Dynamic Motivation
+      const motEl = document.getElementById('tsa-motivation');
+      if (diff === 0) {
+        motEl.textContent = 'Đã đến giờ G! Bình tĩnh, tự tin và bứt phá hết mình nhé 12TIN1!';
+      } else if (days <= 3) {
+        motEl.textContent = `Chỉ còn ${days} ngày! Ngủ đủ giấc, ôn lại công thức cốt lõi và giữ tâm lý thép.`;
+      } else if (days <= 7) {
+        motEl.textContent = `Tuần cuối quyết định (${days} ngày)! Tập trung luyện đề bấm giờ chuẩn và rà soát lỗi sai.`;
+      } else {
+        motEl.textContent = `Còn ${days} ngày nước rút! Mỗi ngày 1 đề bấm giờ + chốt chắc chuyên đề yếu là chạm mốc ${appState.tsaConfig.targetScore}+ điểm.`;
+      }
+    }
+
+    function renderTsaConfigLabels() {
+      const dt = appState.tsaConfig.examDateTime || '2027-01-15T07:30';
+      const [dPart, tPart] = dt.split('T');
+      const formatted = `${dPart.split('-').reverse().join('/')} ${tPart || '07:30'}`;
+      document.getElementById('tsa-exam-date-label').textContent = formatted;
+      document.getElementById('tsa-target-badge').textContent = `${appState.tsaConfig.targetScore}/100`;
+      document.getElementById('mock-target-label').textContent = appState.tsaConfig.targetScore;
+    }
+
+    function openTsaSettingsModal() {
+      document.getElementById('input-tsa-datetime').value = appState.tsaConfig.examDateTime;
+      document.getElementById('input-tsa-target').value = appState.tsaConfig.targetScore;
+      const m = document.getElementById('tsa-settings-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeTsaSettingsModal() {
+      const m = document.getElementById('tsa-settings-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function saveTsaSettings() {
+      const dt = document.getElementById('input-tsa-datetime').value;
+      const target = Number(document.getElementById('input-tsa-target').value) || 75;
+      if (dt) appState.tsaConfig.examDateTime = dt;
+      appState.tsaConfig.targetScore = Math.min(100, Math.max(30, target));
+      saveState();
+      renderTsaConfigLabels();
+      renderMockTests();
+      updateClockAndCountdown();
+      closeTsaSettingsModal();
+      showToast('Đã cập nhật ngày thi & mục tiêu TSA', 'success');
+    }
+
+    // ==================== TIMETABLE 12TIN1 ====================
+    function getTodayIndex() {
+      const d = new Date().getDay(); // 1=Mon..6=Sat
+      return (d >= 1 && d <= 6) ? d - 1 : -1;
+    }
+
+    function getSubjectStyle(subject) {
+      const s = subject.toLowerCase();
+      if (s.includes('tin')) return 'bg-sky-500/15 border-sky-400/50 text-sky-200';
+      if (s.includes('toán')) return 'bg-blue-500/15 border-blue-400/50 text-blue-200';
+      if (s.includes('lí') || s.includes('lý') || s.includes('hóa') || s.includes('hoá') || s.includes('sinh')) return 'bg-indigo-500/15 border-indigo-400/45 text-indigo-200';
+      if (s.includes('văn') || s.includes('sử') || s.includes('ngoại ngữ') || s.includes('anh')) return 'bg-amber-500/15 border-amber-400/45 text-amber-200';
+      if (s.includes('tsa')) return 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200';
+      return 'bg-slate-800/70 border-slate-600/50 text-slate-200';
+    }
+
+    function renderTimetable() {
+      const todayIdx = getTodayIndex();
+      // Header Row
+      const headRow = document.getElementById('tt-head-row');
+      headRow.innerHTML = `
+        <th class="p-2.5 rounded-xl bg-[#080d19] border border-[#1e2d4a] text-xs font-bold text-slate-400 w-14">Buổi</th>
+        <th class="p-2.5 rounded-xl bg-[#080d19] border border-[#1e2d4a] text-xs font-bold text-slate-400 w-12">Tiết</th>
+        ${DAYS.map((d, idx) => {
+          const isToday = idx === todayIdx;
+          return `
+            <th class="p-2.5 rounded-xl border text-xs font-extrabold tracking-wide ${isToday ? 'bg-sky-500/20 border-sky-400 text-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.2)]' : 'bg-[#080d19] border-[#1e2d4a] text-slate-200'}">
+              <div class="flex items-center justify-center gap-1.5">
+                ${d} ${isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>' : ''}
+              </div>
+            </th>
+          `;
+        }).join('')}
+      `;
+
+      // Body Rows (Sáng 5 tiết + Chiều 5 tiết)
+      const tbody = document.getElementById('tt-body');
+      let html = '';
+
+      ['S', 'C'].forEach(session => {
+        const rows = appState.timetable[session];
+        const sessionLabel = session === 'S' ? 'SÁNG' : 'CHIỀU';
+        const sessionColor = session === 'S' ? 'text-sky-400 bg-sky-500/10 border-sky-400/30' : 'text-amber-400 bg-amber-500/10 border-amber-400/30';
+
+        rows.forEach((rowCells, pIdx) => {
+          html += `<tr>`;
+          if (pIdx === 0) {
+            html += `<td rowspan="5" class="rounded-xl border ${sessionColor} text-center font-extrabold text-xs tracking-widest align-middle">${sessionLabel}</td>`;
+          }
+          html += `<td class="p-2 rounded-xl bg-[#080d19] border border-[#1e2d4a] text-center font-mono text-xs font-bold text-slate-400">${pIdx + 1}</td>`;
+
+          rowCells.forEach((cell, dIdx) => {
+            const isToday = dIdx === todayIdx;
+            const hasSub = cell.subject && cell.subject.trim() !== '';
+            if (hasSub) {
+              const style = getSubjectStyle(cell.subject);
+              html += `
+                <td class="p-0">
+                  <button onclick="openEditCellModal('${session}', ${pIdx}, ${dIdx})"
+                    class="tt-cell w-full h-full min-h-[48px] px-2.5 py-2 rounded-xl border ${style} ${isToday ? 'ring-1 ring-sky-400/40' : ''} text-left flex flex-col justify-center">
+                    <span class="font-bold text-xs sm:text-sm leading-tight truncate">${escapeHTML(cell.subject)}</span>
+                    ${cell.note ? `<span class="text-[10px] opacity-80 truncate mt-0.5">${escapeHTML(cell.note)}</span>` : ''}
+                  </button>
+                </td>
+              `;
+            } else {
+              html += `
+                <td class="p-0">
+                  <button onclick="openEditCellModal('${session}', ${pIdx}, ${dIdx})"
+                    class="tt-cell w-full h-full min-h-[48px] rounded-xl border border-dashed ${isToday ? 'border-sky-500/30 bg-sky-500/5' : 'border-slate-800/80 bg-[#080d19]/40'} text-slate-600 hover:text-sky-400 hover:border-sky-400/50 text-xs flex items-center justify-center" title="Bấm để thêm môn / lịch tự học TSA">
+                    -
+                  </button>
+                </td>
+              `;
+            }
+          });
+          html += `</tr>`;
+        });
+      });
+
+      tbody.innerHTML = html;
+      renderOverviewToday();
+    }
+
+    function renderOverviewToday() {
+      const todayIdx = getTodayIndex();
+      const badge = document.getElementById('overview-today-badge');
+      const wrap = document.getElementById('overview-today-schedule');
+
+      if (todayIdx === -1) {
+        badge.textContent = 'Chủ Nhật';
+        wrap.innerHTML = `<div class="p-3.5 rounded-xl bg-[#080d19] border border-slate-800 text-xs text-slate-400 text-center">Chủ Nhật được nghỉ trên lớp — thời điểm vàng để luyện 1 đề Full TSA (150 phút)!</div>`;
+        return;
+      }
+
+      badge.textContent = DAYS[todayIdx];
+      const morning = appState.timetable.S.map((r, i) => ({ ...r[todayIdx], t: i + 1 })).filter(x => x.subject);
+      const afternoon = appState.timetable.C.map((r, i) => ({ ...r[todayIdx], t: i + 1 })).filter(x => x.subject);
+
+      if (morning.length === 0 && afternoon.length === 0) {
+        wrap.innerHTML = `<div class="p-3.5 rounded-xl bg-[#080d19] border border-slate-800 text-xs text-slate-400 text-center">Hôm nay không có tiết trên lớp. Tập trung ôn TSA nhé!</div>`;
+        return;
+      }
+
+      let html = '';
+      if (morning.length > 0) {
+        html += `
+          <div>
+            <div class="text-[11px] font-bold text-sky-400 mb-1.5">Buổi Sáng</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${morning.map(s => `<span class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${getSubjectStyle(s.subject)}"><span class="opacity-60 font-mono mr-1">T${s.t}</span>${escapeHTML(s.subject)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+      if (afternoon.length > 0) {
+        html += `
+          <div>
+            <div class="text-[11px] font-bold text-amber-400 mb-1.5">Buổi Chiều</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${afternoon.map(s => `<span class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${getSubjectStyle(s.subject)}"><span class="opacity-60 font-mono mr-1">T${s.t}</span>${escapeHTML(s.subject)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function openEditCellModal(session, periodIdx, dayIdx) {
+      editingCell = { session, periodIdx, dayIdx };
+      const cell = appState.timetable[session][periodIdx][dayIdx];
+      document.getElementById('edit-cell-subtitle').textContent = `${DAYS[dayIdx]} • Buổi ${session === 'S' ? 'Sáng' : 'Chiều'} • Tiết ${periodIdx + 1}`;
+      document.getElementById('edit-cell-subject').value = cell.subject || '';
+      document.getElementById('edit-cell-note').value = cell.note || '';
+      const m = document.getElementById('edit-cell-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      document.getElementById('edit-cell-subject').focus();
+    }
+
+    function closeEditCellModal() {
+      const m = document.getElementById('edit-cell-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      editingCell = null;
+    }
+
+    function saveTimetableCell() {
+      if (!editingCell) return;
+      const { session, periodIdx, dayIdx } = editingCell;
+      appState.timetable[session][periodIdx][dayIdx] = {
+        subject: document.getElementById('edit-cell-subject').value.trim(),
+        note: document.getElementById('edit-cell-note').value.trim()
+      };
+      saveState();
+      renderTimetable();
+      closeEditCellModal();
+      showToast('Đã cập nhật ô thời khóa biểu', 'success');
+    }
+
+    function clearTimetableCell() {
+      if (!editingCell) return;
+      const { session, periodIdx, dayIdx } = editingCell;
+      appState.timetable[session][periodIdx][dayIdx] = { subject: '', note: '' };
+      saveState();
+      renderTimetable();
+      closeEditCellModal();
+      showToast('Đã xóa ô tiết học', 'info');
+    }
+
+    function openResetTkbModal() {
+      const m = document.getElementById('reset-tkb-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeResetTkbModal() {
+      const m = document.getElementById('reset-tkb-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function confirmResetTimetable() {
+      appState.timetable = getDefaultTimetable();
+      saveState();
+      renderTimetable();
+      closeResetTkbModal();
+      showToast('Đã khôi phục Thời khóa biểu gốc 12TIN1', 'success');
+    }
+
+    // ==================== TSA CHECKLIST ====================
+    function switchTsaCheckTab(tab) {
+      activeTsaCheckTab = tab;
+      document.querySelectorAll('.tsa-check-tab').forEach(btn => {
+        if (btn.dataset.tsatab === tab) {
+          btn.classList.add('border-sky-400/60', 'bg-sky-500/15');
+          btn.classList.remove('border-[#1e2d4a]', 'bg-[#080d19]');
+        } else {
+          btn.classList.remove('border-sky-400/60', 'bg-sky-500/15');
+          btn.classList.add('border-[#1e2d4a]', 'bg-[#080d19]');
+        }
+      });
+      renderTsaChecklist();
+    }
+
+    function renderTsaChecklist() {
+      const keys = ['math', 'reading', 'science'];
+      let totalAll = 0, doneAll = 0;
+
+      keys.forEach(k => {
+        const arr = appState.tsaChecklist[k] || [];
+        const done = arr.filter(x => x.done).length;
+        const pct = arr.length === 0 ? 0 : Math.round((done / arr.length) * 100);
+        totalAll += arr.length;
+        doneAll += done;
+        document.getElementById(`bar-${k}`).style.width = `${pct}%`;
+        const ovMap = { math: 'ov-tsa-math', reading: 'ov-tsa-read', science: 'ov-tsa-sci' };
+        document.getElementById(ovMap[k]).textContent = `${pct}%`;
+      });
+
+      const totalPct = totalAll === 0 ? 0 : Math.round((doneAll / totalAll) * 100);
+      document.getElementById('tsa-total-progress-text').textContent = `${doneAll}/${totalAll} chuyên đề trọng tâm đã hoàn thành`;
+      document.getElementById('tsa-total-pct-badge').textContent = `${totalPct}%`;
+      document.getElementById('ov-tsa-pct').textContent = `${totalPct}%`;
+      document.getElementById('ov-tsa-bar').style.width = `${totalPct}%`;
+
+      const list = appState.tsaChecklist[activeTsaCheckTab] || [];
+      const container = document.getElementById('tsa-checklist-container');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-500 text-center py-6">Chưa có chuyên đề nào trong phần này.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="p-3 rounded-xl bg-[#080d19] border ${item.done ? 'border-emerald-500/30 opacity-75' : 'border-[#1e2d4a]'} flex items-center justify-between gap-3">
+          <label class="flex items-center gap-3 cursor-pointer flex-1">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTsaTopic('${activeTsaCheckTab}', '${item.id}')" class="accent-sky-400 w-4 h-4 rounded shrink-0" />
+            <span class="text-xs sm:text-sm ${item.done ? 'line-through text-slate-500' : 'text-slate-100 font-medium'}">${escapeHTML(item.text)}</span>
+          </label>
+          <button onclick="deleteTsaTopic('${activeTsaCheckTab}', '${item.id}')" class="p-1 text-slate-500 hover:text-rose-400 transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addTsaTopic(e) {
+      e.preventDefault();
+      const input = document.getElementById('tsa-topic-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.tsaChecklist[activeTsaCheckTab].push({ id: 't' + Date.now(), text, done: false });
+      saveState();
+      input.value = '';
+      renderTsaChecklist();
+      showToast('Đã thêm chuyên đề ôn TSA', 'success');
+    }
+
+    function toggleTsaTopic(tab, id) {
+      const item = appState.tsaChecklist[tab].find(x => x.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderTsaChecklist();
+      }
+    }
+
+    function deleteTsaTopic(tab, id) {
+      appState.tsaChecklist[tab] = appState.tsaChecklist[tab].filter(x => x.id !== id);
+      saveState();
+      renderTsaChecklist();
+    }
+
+    // ==================== TSA TIMER (WITH WEB AUDIO BEEP) ====================
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    function setTimerPreset(minutes, label) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerTotalSecs = minutes * 60;
+      timerLeftSecs = timerTotalSecs;
+      document.getElementById('tsa-timer-mode').textContent = label;
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        if (btn.textContent.trim() === label) {
+          btn.classList.add('bg-sky-500/20', 'border-sky-400/50', 'text-sky-300');
+          btn.classList.remove('bg-[#080d19]', 'border-[#1e2d4a]', 'text-slate-300');
+        } else {
+          btn.classList.remove('bg-sky-500/20', 'border-sky-400/50', 'text-sky-300');
+          btn.classList.add('bg-[#080d19]', 'border-[#1e2d4a]', 'text-slate-300');
+        }
+      });
+      updateTsaTimerUI();
+    }
+
+    function toggleTsaTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        if (timerLeftSecs <= 0) timerLeftSecs = timerTotalSecs;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          if (timerLeftSecs > 0) {
+            timerLeftSecs--;
+            updateTsaTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            playBeep();
+            showToast('Hết giờ làm bài! Dừng bút và chấm điểm nhé!', 'success');
+            updateTsaTimerUI();
+          }
+        }, 1000);
+      }
+      updateTsaTimerUI();
+    }
+
+    function resetTsaTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerLeftSecs = timerTotalSecs;
+      updateTsaTimerUI();
+    }
+
+    function updateTsaTimerUI() {
+      const m = String(Math.floor(timerLeftSecs / 60)).padStart(2, '0');
+      const s = String(timerLeftSecs % 60).padStart(2, '0');
+      document.getElementById('tsa-timer-display').textContent = `${m}:${s}`;
+      document.getElementById('tsa-timer-status').textContent = timerRunning ? 'Đang tính giờ thi thật — tập trung tối đa!' : 'Sẵn sàng bấm giờ (có âm thanh beep khi hết giờ)';
+      document.getElementById('tsa-timer-toggle-btn').innerHTML = timerRunning
+        ? `<i data-lucide="pause" class="w-4 h-4"></i> Tạm dừng`
+        : `<i data-lucide="play" class="w-4 h-4"></i> Bắt đầu`;
+      lucide.createIcons();
+    }
+
+    // ==================== MOCK TEST TRACKER ====================
+    function renderMockTests() {
+      const list = document.getElementById('mock-tests-list');
+      const target = appState.tsaConfig.targetScore || 75;
+
+      if (appState.mockTests.length === 0) {
+        list.innerHTML = `<div class="text-xs text-slate-500 text-center py-6">Chưa có đề luyện nào. Hãy nhập kết quả đề đầu tiên!</div>`;
+        document.getElementById('ov-best-score').textContent = '--/100';
+        return;
+      }
+
+      const best = Math.max(...appState.mockTests.map(m => Number(m.math) + Number(m.read) + Number(m.sci)));
+      document.getElementById('ov-best-score').textContent = `${best}/100`;
+
+      list.innerHTML = appState.mockTests.map(m => {
+        const total = Number(m.math) + Number(m.read) + Number(m.sci);
+        const reached = total >= target;
+        const pct = Math.min(100, Math.round(total));
+        return `
+          <div class="p-3 rounded-xl bg-[#080d19] border border-[#1e2d4a] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white">${escapeHTML(m.name)}</div>
+                <div class="text-[11px] text-slate-400 font-mono mt-0.5">
+                  Toán: <span class="text-sky-300">${m.math}/40</span> • Đọc: <span class="text-amber-300">${m.read}/20</span> • KH: <span class="text-indigo-300">${m.sci}/40</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-sm font-extrabold px-2.5 py-1 rounded-lg border ${reached ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300' : 'bg-amber-500/15 border-amber-400/40 text-amber-300'}">${total}/100</span>
+                <button onclick="deleteMockTest(${m.id})" class="p-1 text-slate-500 hover:text-rose-400 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden relative">
+              <div class="h-full rounded-full ${reached ? 'bg-gradient-to-r from-emerald-500 to-sky-400' : 'bg-gradient-to-r from-amber-500 to-sky-400'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function addMockTest(e) {
+      e.preventDefault();
+      const name = document.getElementById('mock-name').value.trim();
+      const math = Math.min(40, Math.max(0, Number(document.getElementById('mock-math').value)));
+      const read = Math.min(20, Math.max(0, Number(document.getElementById('mock-read').value)));
+      const sci = Math.min(40, Math.max(0, Number(document.getElementById('mock-sci').value)));
+      if (!name) return;
+
+      appState.mockTests.unshift({
+        id: Date.now(),
+        name, math, read, sci,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      e.target.reset();
+      renderMockTests();
+      showToast(`Đã lưu điểm đề "${name}"`, 'success');
+    }
+
+    function deleteMockTest(id) {
+      appState.mockTests = appState.mockTests.filter(x => x.id !== id);
+      saveState();
+      renderMockTests();
+    }
+
+    // ==================== MINI TSA DRILL ====================
+    function renderDrillQuestion() {
+      const item = TSA_DRILLS[currentDrillIdx];
+      drillAnswered = false;
+      document.getElementById('drill-tag').textContent = item.tag;
+      document.getElementById('drill-question').textContent = item.q;
+      document.getElementById('drill-counter').textContent = `Câu ${currentDrillIdx + 1}/${TSA_DRILLS.length}`;
+      const expEl = document.getElementById('drill-explanation');
+      expEl.classList.add('hidden');
+
+      document.getElementById('drill-options').innerHTML = item.options.map((opt, idx) => `
+        <button onclick="answerDrill(${idx})" id="drill-opt-${idx}"
+          class="p-2.5 rounded-xl bg-[#080d19] hover:bg-sky-500/15 border border-[#1e2d4a] hover:border-sky-400/50 text-left text-xs text-slate-200 font-medium transition">
+          ${escapeHTML(opt)}
+        </button>
+      `).join('');
+    }
+
+    function answerDrill(idx) {
+      if (drillAnswered) return;
+      drillAnswered = true;
+      const item = TSA_DRILLS[currentDrillIdx];
+      const correct = idx === item.answer;
+
+      item.options.forEach((_, i) => {
+        const btn = document.getElementById(`drill-opt-${i}`);
+        if (i === item.answer) {
+          btn.className = 'p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-left text-xs text-emerald-200 font-bold';
+        } else if (i === idx && !correct) {
+          btn.className = 'p-2.5 rounded-xl bg-rose-500/20 border border-rose-400 text-left text-xs text-rose-200 font-bold';
+        }
+      });
+
+      const expEl = document.getElementById('drill-explanation');
+      expEl.className = `p-3 rounded-xl text-xs leading-relaxed border ${correct ? 'bg-emerald-500/10 border-emerald-400/40 text-emerald-200' : 'bg-amber-500/10 border-amber-400/40 text-amber-200'}`;
+      expEl.innerHTML = `<strong>${correct ? 'Chính xác!' : 'Chưa đúng rồi!'}</strong> ${escapeHTML(item.explain)}`;
+      expEl.classList.remove('hidden');
+    }
+
+    function nextDrillQuestion() {
+      currentDrillIdx = (currentDrillIdx + 1) % TSA_DRILLS.length;
+      renderDrillQuestion();
+    }
+
+    // ==================== WEATHER (OPEN-METEO) ====================
+    function onCitySelectChange(val) {
+      const box = document.getElementById('custom-city-box');
+      if (val === 'custom') {
+        box.classList.remove('hidden');
+        document.getElementById('custom-city-input').focus();
+      } else {
+        box.classList.add('hidden');
+        appState.profile.weatherCity = val;
+        saveState();
+        fetchWeather();
+      }
+    }
+
+    async function searchCustomCity() {
+      const q = document.getElementById('custom-city-input').value.trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=vi&format=json`);
+        const data = await res.json();
+        if (data.results && data.results.length > 0) {
+          const p = data.results[0];
+          appState.profile.weatherCity = `${p.latitude},${p.longitude},${p.name}`;
+          saveState();
+          document.getElementById('custom-city-box').classList.add('hidden');
+          fetchWeather();
+          showToast(`Đã chuyển thời tiết sang ${p.name}`, 'success');
+        } else {
+          showToast('Không tìm thấy địa điểm này', 'error');
+        }
+      } catch (e) {
+        showToast('Lỗi mạng khi tìm địa điểm', 'error');
+      }
+    }
+
+    async function fetchWeather() {
+      const cityStr = appState.profile.weatherCity || '13.9833,108.0000,Gia Lai (Pleiku / Mang Yang)';
+      const [lat, lon, name] = cityStr.split(',');
+      document.getElementById('weather-location-label').textContent = name || 'Gia Lai';
+
+      const sel = document.getElementById('weather-city-select');
+      if ([...sel.options].some(o => o.value === cityStr)) sel.value = cityStr;
+
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Weather API failed');
+        const data = await res.json();
+        const c = data.current;
+        renderWeatherUI(c.temperature_2m, c.apparent_temperature, c.relative_humidity_2m, c.wind_speed_10m, c.weather_code);
+      } catch (e) {
+        renderWeatherUI(22, 23, 74, 10, 2);
+        document.getElementById('weather-desc').textContent = 'Có mây nhẹ (Dự phòng)';
+      }
+    }
+
+    function renderWeatherUI(temp, feels, humidity, wind, code) {
+      document.getElementById('weather-temp').textContent = `${Math.round(temp)}°C`;
+      document.getElementById('weather-feels').textContent = `${Math.round(feels)}°C`;
+      document.getElementById('weather-humidity').textContent = `${humidity}%`;
+      document.getElementById('weather-wind').textContent = `${Math.round(wind)} km/h`;
+
+      let desc = 'Trời quang đãng', icon = 'sun', tip = 'Thời tiết đẹp, nhớ mang đủ nước lọc khi đi học nhé!';
+      if (code >= 1 && code <= 3) {
+        desc = 'Có mây rải rác'; icon = 'cloud-sun';
+        tip = temp <= 21 ? 'Trời mát se lạnh, nhớ khoác thêm áo khoác nhẹ khi đi học sáng sớm!' : 'Trời mát mẻ, rất lý tưởng để tập trung ôn TSA.';
+      } else if (code >= 45 && code <= 48) {
+        desc = 'Có sương mù'; icon = 'cloud-fog';
+        tip = 'Sáng có sương mù, đi học nhớ chú ý quan sát đường nhé.';
+      } else if (code >= 51 && code <= 67) {
+        desc = 'Có mưa nhỏ / mưa rào'; icon = 'cloud-rain';
+        tip = 'Khả năng có mưa, nhớ bỏ sẵn áo mưa hoặc ô vào cặp trước khi ra khỏi nhà!';
+      } else if (code >= 80 && code <= 99) {
+        desc = 'Mưa dông'; icon = 'cloud-lightning';
+        tip = 'Có mưa dông, nhớ mang áo mưa và cẩn thận khi di chuyển.';
+      } else if (temp <= 20) {
+        tip = 'Trời lạnh, nhớ mặc áo ấm để giữ sức khỏe cho kỳ thi TSA!';
+      }
+
+      document.getElementById('weather-desc').textContent = desc;
+      document.getElementById('weather-tip').textContent = tip;
+      document.getElementById('weather-icon-wrap').innerHTML = `<i data-lucide="${icon}" class="w-9 h-9"></i>`;
+      lucide.createIcons();
+    }
+
+    // ==================== PERSONAL TASKS ====================
+    function setTaskFilter(cat) {
+      activeTaskFilter = cat;
+      document.querySelectorAll('.task-filter-btn').forEach(b => {
+        if (b.dataset.tfilter === cat) {
+          b.classList.add('bg-sky-500/20', 'text-sky-300');
+          b.classList.remove('text-slate-400');
+        } else {
+          b.classList.remove('bg-sky-500/20', 'text-sky-300');
+          b.classList.add('text-slate-400');
+        }
+      });
+      renderPersonalTasks();
+    }
+
+    function renderPersonalTasks() {
+      const list = document.getElementById('personal-tasks-list');
+      const filtered = appState.personalTasks.filter(t => activeTaskFilter === 'Tất cả' || t.category === activeTaskFilter);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="text-xs text-slate-500 text-center py-6">Chưa có việc cần làm nào.</div>`;
+        return;
+      }
+
+      const catBadge = {
+        'Ôn TSA': 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+        'Học trên lớp': 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+        'Cá nhân': 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30'
+      };
+
+      list.innerHTML = filtered.map(t => `
+        <div class="p-2.5 rounded-xl bg-[#080d19] border ${t.done ? 'border-slate-800/60 opacity-60' : 'border-[#1e2d4a]'} flex items-center justify-between gap-2.5">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="togglePersonalTask(${t.id})" class="accent-sky-400 w-4 h-4 rounded shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs sm:text-sm ${t.done ? 'line-through text-slate-500' : 'text-white font-medium'}">${escapeHTML(t.text)}</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-[10px] px-1.5 py-0.5 rounded border font-semibold ${catBadge[t.category] || ''}">${escapeHTML(t.category)}</span>
+                ${t.priority === 'Cao' ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold">Gấp</span>' : ''}
+              </div>
+            </div>
+          </label>
+          <button onclick="deletePersonalTask(${t.id})" class="p-1 text-slate-500 hover:text-rose-400 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addPersonalTask(e) {
+      e.preventDefault();
+      const text = document.getElementById('task-input').value.trim();
+      if (!text) return;
+      appState.personalTasks.unshift({
+        id: Date.now(),
+        text,
+        category: document.getElementById('task-category').value,
+        priority: document.getElementById('task-priority').value,
+        done: false
+      });
+      saveState();
+      e.target.reset();
+      renderPersonalTasks();
+      showToast('Đã thêm việc cần làm', 'success');
+    }
+
+    function togglePersonalTask(id) {
+      const t = appState.personalTasks.find(x => x.id === id);
+      if (t) { t.done = !t.done; saveState(); renderPersonalTasks(); }
+    }
+
+    function deletePersonalTask(id) {
+      appState.personalTasks = appState.personalTasks.filter(x => x.id !== id);
+      saveState();
+      renderPersonalTasks();
+    }
+
+    // ==================== KNOWLEDGE WIDGET ====================
+    function renderFact() {
+      const f = FACTS_DB[currentFactIdx];
+      document.getElementById('fact-cat').textContent = f.cat;
+      document.getElementById('fact-title').textContent = f.title;
+      document.getElementById('fact-body').textContent = f.body;
+    }
+
+    function nextFact() {
+      currentFactIdx = (currentFactIdx + 1) % FACTS_DB.length;
+      renderFact();
+    }
+
+    function toggleNoteForm() {
+      document.getElementById('custom-note-form').classList.toggle('hidden');
+    }
+
+    function addCustomKnowledge(e) {
+      e.preventDefault();
+      const title = document.getElementById('kn-title').value.trim();
+      const body = document.getElementById('kn-body').value.trim();
+      if (!title || !body) return;
+      appState.customKnowledge.unshift({ id: Date.now(), title, body });
+      saveState();
+      e.target.reset();
+      toggleNoteForm();
+      renderCustomKnowledge();
+      showToast('Đã lưu ghi chú kiến thức', 'success');
+    }
+
+    function renderCustomKnowledge() {
+      const list = document.getElementById('custom-knowledge-list');
+      if (appState.customKnowledge.length === 0) {
+        list.innerHTML = `<div class="text-[11px] text-slate-500">Chưa có ghi chú tự lưu.</div>`;
+        return;
+      }
+      list.innerHTML = appState.customKnowledge.map(n => `
+        <div class="p-2.5 rounded-xl bg-[#080d19] border border-slate-800 flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-sky-300">${escapeHTML(n.title)}</div>
+            <div class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">${escapeHTML(n.body)}</div>
+          </div>
+          <button onclick="deleteCustomKnowledge(${n.id})" class="text-slate-500 hover:text-rose-400 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function deleteCustomKnowledge(id) {
+      appState.customKnowledge = appState.customKnowledge.filter(x => x.id !== id);
+      saveState();
+      renderCustomKnowledge();
+    }
+
+    // ==================== EXPORT / IMPORT JSON ====================
+    function exportJSONFile() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `12TIN1-TSA-Hub-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file sao lưu JSON', 'success');
+    }
+
+    function openImportModal() {
+      document.getElementById('json-paste-area').value = '';
+      const m = document.getElementById('import-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeImportModal() {
+      const m = document.getElementById('import-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function importJSONFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => applyRestoredJSON(ev.target.result);
+      reader.readAsText(file);
+    }
+
+    function restoreFromPastedJSON() {
+      const raw = document.getElementById('json-paste-area').value.trim();
+      if (!raw) return showToast('Vui lòng dán mã JSON trước', 'error');
+      applyRestoredJSON(raw);
+    }
+
+    function applyRestoredJSON(rawStr) {
+      try {
+        const parsed = JSON.parse(rawStr);
+        if (!parsed.timetable || !parsed.tsaConfig) throw new Error('Invalid format');
+        appState = { ...DEFAULT_STATE, ...parsed };
+        saveState();
+        initAll();
+        closeImportModal();
+        showToast('Khôi phục dữ liệu thành công!', 'success');
+      } catch (e) {
+        showToast('File hoặc mã JSON không hợp lệ', 'error');
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // ==================== INIT ====================
+    function initAll() {
+      document.getElementById('late-count-display').textContent = appState.profile.lateCount || 0;
+      renderTsaConfigLabels();
+      updateClockAndCountdown();
+      renderTimetable();
+      renderTsaChecklist();
+      renderMockTests();
+      renderDrillQuestion();
+      renderPersonalTasks();
+      renderFact();
+      renderCustomKnowledge();
+      fetchWeather();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAll();
+      setInterval(updateClockAndCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
